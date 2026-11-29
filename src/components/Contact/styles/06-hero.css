@@ -1,0 +1,31 @@
+/* =====================================================
+   06-hero.css  (load order matters: keep numeric order)
+   ===================================================== */
+/* ─── hero ─── */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);color:#fff;padding:clamp(130px,16vh,170px) 0 clamp(64px,8vw,110px);min-height:min(100svh,980px);display:flex;align-items:center;--hx:70%;--hy:40%}
+.aurora{position:absolute;inset:-10%;z-index:-2;filter:blur(80px);pointer-events:none}
+.aurora i{position:absolute;display:block;border-radius:50%}
+.aurora i:nth-child(1){width:48vw;height:48vw;left:52%;top:-12%;background:radial-gradient(circle,rgba(242,106,27,.55),transparent 65%);animation:dr1 20s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:36vw;height:36vw;left:70%;top:46%;background:radial-gradient(circle,rgba(255,154,77,.35),transparent 65%);animation:dr2 16s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:42vw;height:42vw;left:-14%;top:44%;background:radial-gradient(circle,rgba(84,104,212,.22),transparent 65%);animation:dr3 24s ease-in-out infinite alternate}
+@keyframes dr1{to{transform:translate(-14vw,12vh) scale(1.15)}}
+@keyframes dr2{to{transform:translate(-10vw,-14vh) scale(.85)}}
+@keyframes dr3{to{transform:translate(16vw,-8vh) scale(1.1)}}
+.hgrid{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:64px 64px;-webkit-mask:radial-gradient(ellipse 50% 55% at var(--hx) var(--hy),#000,transparent 72%);mask:radial-gradient(ellipse 50% 55% at var(--hx) var(--hy),#000,transparent 72%)}
+.grain{position:absolute;inset:-50%;z-index:-1;opacity:.06;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.hgridL{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.h1{font-size:clamp(56px,9vw,150px);letter-spacing:-.06em;margin:0}
+.h1 .hl{display:block}
+.grad .wd>span{background:linear-gradient(100deg,#FF9A4D 0%,#F26A1B 40%,#FFC08A 60%,#F26A1B 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s ease-in-out 2.6s infinite}
+@keyframes sheen{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.hero .lead{color:#A3ACB9;max-width:520px}
+.quick{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:8px}
+.qt{position:relative;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);text-decoration:none;color:#fff;min-width:0;overflow:hidden;isolation:isolate;transition:transform .6s var(--ease),border-color .4s,background .4s,translate .5s var(--ease)}
+.qt::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(260px circle at var(--qx,50%) var(--qy,0%),rgba(242,106,27,.28),transparent 60%);opacity:0;transition:opacity .4s}
+@media (hover:hover){.qt:hover{transform:translateY(-6px);border-color:rgba(242,106,27,.55)}.qt:hover::before{opacity:1}}
+.qt .ic{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:background .4s,color .4s,transform .6s var(--ease)}
+.qt:hover .ic{background:var(--accent);color:var(--ink);transform:rotate(-8deg)}
+.qt .k{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#8E97A4;text-transform:uppercase}
+.qt .v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 15px 'Inter Tight',sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere}
+.qt .act{position:absolute;right:14px;top:16px;font:500 11px 'JetBrains Mono',monospace;color:#8E97A4;transition:color .3s}
+.qt:hover .act{color:var(--accent)}

@@ -1,0 +1,31 @@
+/* =====================================================
+   11-showrooms.css  (load order matters: keep numeric order)
+   ===================================================== */
+/* ─── showrooms ─── */
+.visit{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center}
+.map{position:relative;border-radius:32px;background:var(--ink);padding:18px;aspect-ratio:4/5;max-width:480px;width:100%;margin:0 auto;overflow:hidden}
+.map svg{width:100%;height:100%}
+.route{stroke-dasharray:560;stroke-dashoffset:560;transition:stroke-dashoffset 2.2s var(--io)}
+.map.is-in .route{stroke-dashoffset:0}
+.map.is-in .route.r2{transition-delay:.3s}.map.is-in .route.r3{transition-delay:.7s}
+.flow{stroke-dasharray:4 12;animation:flow 1.4s linear infinite;opacity:0;transition:opacity .6s 2.4s}
+.map.is-in .flow{opacity:1}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.pin .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.4);opacity:0}}
+.pin .dot{transition:r .4s cubic-bezier(.3,1.6,.5,1)}
+.pin text{transition:font-size .4s var(--ease),fill .3s}
+.pin.on .dot{r:14}
+.pin.on text{fill:var(--accent)}
+.cards{display:flex;flex-direction:column;gap:14px}
+.room{text-decoration:none;color:inherit;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;padding:clamp(18px,2.4vw,28px);border-radius:26px;background:var(--paper);border:1px solid transparent;overflow:hidden;isolation:isolate;transition:border-color .4s,transform .6s var(--ease),background .4s}
+.room::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,#FFF3EA,#fff 65%);opacity:0;transition:opacity .5s}
+.room .no{font:500 13px 'JetBrains Mono',monospace;color:var(--muted-2);align-self:start;padding-top:8px}
+.room .city{font-size:clamp(30px,3.6vw,48px)}
+.room .meta{display:flex;flex-direction:column;gap:6px;min-width:0}
+.room .ta{font-size:14px;color:var(--muted)}
+.room .ph{font:500 12px 'JetBrains Mono',monospace;color:var(--muted-2)}
+.room .arr{width:54px;height:54px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .6s var(--ease),background .3s,color .3s,translate .5s var(--ease)}
+.room img{position:absolute;right:96px;top:50%;height:150px;width:auto;mix-blend-mode:multiply;opacity:0;transform:translate(40px,-50%) rotate(8deg);transition:all .8s var(--ease);pointer-events:none}
+@media (hover:hover){.room:hover{border-color:rgba(242,106,27,.35);transform:translateX(6px)}.room:hover::before{opacity:1}.room:hover .arr{background:var(--accent);color:var(--ink);transform:rotate(-45deg)}.room:hover img{opacity:1;transform:translate(0,-50%) rotate(0)}}
+.tag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:26px;padding:0 10px;border-radius:999px;background:var(--ink);color:#fff;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em}

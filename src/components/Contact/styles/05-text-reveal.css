@@ -1,0 +1,9 @@
+/* =====================================================
+   05-text-reveal.css  (load order matters: keep numeric order)
+   ===================================================== */
+/* split words */
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .12em 0;margin:0 -.08em -.12em 0}
+.js .split .wd>span{display:inline-block;transform:translateY(115%) rotate(7deg);transform-origin:0 100%;opacity:0;filter:blur(6px);transition:transform .95s var(--ease),opacity .6s ease,filter .7s ease;transition-delay:calc(var(--i)*55ms + var(--base,0ms))}
+.js .split.is-in .wd>span{transform:none;opacity:1;filter:none}
+.js [data-rv]{opacity:0;translate:0 36px;transition:opacity .9s ease,translate 1s var(--ease);transition-delay:var(--dl,0ms)}
+.js [data-rv].is-in{opacity:1;translate:0 0}

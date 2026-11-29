@@ -1,0 +1,10 @@
+/* =====================================================
+   02-progress-cursor.css  (load order matters: keep numeric order)
+   ===================================================== */
+/* progress, cursor */
+.progress{position:fixed;left:0;right:0;top:0;height:2px;z-index:120;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.cursor{position:fixed;left:0;top:0;z-index:200;width:88px;height:88px;margin:-44px 0 0 -44px;display:none;align-items:center;justify-content:center;pointer-events:none;will-change:transform}
+.cursor::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);transform:scale(0);transition:transform .45s var(--ease)}
+.cursor::after{content:attr(data-label);position:relative;color:var(--ink);font:600 13px 'Inter Tight',sans-serif;transform:scale(0);transition:transform .45s var(--ease)}
+.cursor.big::before,.cursor.big::after{transform:scale(1)}
+@media (pointer:fine){.js .cursor{display:flex}}

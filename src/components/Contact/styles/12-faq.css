@@ -1,0 +1,20 @@
+/* =====================================================
+   12-faq.css  (load order matters: keep numeric order)
+   ===================================================== */
+/* ─── faq ─── */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.qa{border-top:1px solid rgba(11,13,16,.14)}
+.qa:last-child{border-bottom:1px solid rgba(11,13,16,.14)}
+.qa button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;cursor:pointer;font:600 clamp(19px,1.8vw,24px)/1.25 'Inter Tight',sans-serif;letter-spacing:-.02em}
+.qa button:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
+.pm{position:relative;width:40px;height:40px;border-radius:50%;background:#fff;flex:none;transition:background .4s,transform .6s var(--ease)}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;border-radius:2px;background:currentColor;transition:transform .5s var(--ease)}
+.pm::after{transform:rotate(90deg)}
+.qa.open .pm{background:var(--accent);transform:rotate(180deg)}
+.qa.open .pm::after{transform:rotate(0)}
+.ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.qa.open .ans{grid-template-rows:1fr}
+.ans>div{overflow:hidden}
+.ans p{margin:0;padding:0 56px 26px 0;color:var(--muted);line-height:1.7;opacity:0;transform:translateY(-8px);transition:opacity .4s,transform .5s var(--ease)}
+.qa.open .ans p{opacity:1;transform:none;transition-delay:.12s}
+.ans a{color:var(--accent-ink)}
