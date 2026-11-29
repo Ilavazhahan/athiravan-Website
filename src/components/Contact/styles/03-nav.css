@@ -1,0 +1,16 @@
+/* =====================================================
+   03-nav.css  (load order matters: keep numeric order)
+   ===================================================== */
+/* nav */
+.nav{position:fixed;left:0;right:0;top:0;z-index:100;padding:14px 0;transition:padding .5s var(--ease)}
+.nav .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:60px;margin:0 auto;width:calc(100% - 24px);max-width:1240px;padding:0 8px 0 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);color:#fff;transition:background .5s,color .5s,border-color .5s,box-shadow .5s,max-width .7s var(--ease)}
+.nav.light .bar{background:rgba(255,255,255,.76);color:var(--ink);border-color:rgba(11,13,16,.06);box-shadow:0 18px 40px -18px rgba(11,13,16,.35);max-width:1120px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo{display:block;flex:none;line-height:0}.logo img{height:32px;width:auto;display:block}.logo .lg-d{display:none}.nav.light .logo .lg-l{display:none}.nav.light .logo .lg-d{display:block}.brand .nm{padding-left:12px;border-left:1px solid rgba(128,136,148,.35);flex:none}.brand .nm,.brand .nm *{white-space:nowrap;text-wrap:nowrap}
+.brand .sub{font-size:10px;letter-spacing:.14em;opacity:.6}
+.nlinks{display:flex;gap:clamp(14px,2vw,28px)}
+.nlinks a{position:relative;text-decoration:none;font-size:14px;font-weight:500;opacity:.82;padding:10px 2px;white-space:nowrap;transition:opacity .25s}
+.nlinks a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.nlinks a:hover{opacity:1}.nlinks a:hover::after{transform:scaleX(1);transform-origin:left}
+.nlinks a[aria-current]{opacity:1}.nlinks a[aria-current]::after{transform:scaleX(1)}
+@media (max-width:900px){.nlinks{display:none}}

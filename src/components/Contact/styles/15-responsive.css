@@ -1,0 +1,23 @@
+/* =====================================================
+   15-responsive.css  (load order matters: keep numeric order)
+   ===================================================== */
+/* responsive */
+@media (max-width:1100px){
+.hgridL,.eq,.visit,.faq{grid-template-columns:minmax(0,1fr)}
+.dialbox{margin:0 auto;max-width:440px}
+.readout{position:relative;top:0}
+.need{grid-template-columns:repeat(2,minmax(0,1fr))}
+.room img{display:none}
+}
+@media (max-width:720px){
+.quick{grid-template-columns:minmax(0,1fr)}
+.qt{flex-direction:row;align-items:center}
+.grid2{grid-template-columns:minmax(0,1fr)}
+.checks{grid-template-columns:minmax(0,1fr)}
+.bands{height:120px}.band span{font-size:22px}
+.room{grid-template-columns:minmax(0,1fr) auto}.room .no{display:none}
+.submit .btn{width:100%}
+.ans p{padding-right:0}
+.brand .sub{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.intro{display:none}.js .split .wd>span,.js [data-rv]{transform:none;opacity:1;filter:none;translate:none}.route{stroke-dashoffset:0}.flow{opacity:1}.cursor{display:none !important}}
