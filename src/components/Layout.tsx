@@ -1,10 +1,11 @@
 
-
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
 
 function Layout() {
+  const location = useLocation();
+
   return (
     <>
       <header>
@@ -15,7 +16,7 @@ function Layout() {
         <Outlet />
       </main>
 
-      <Footer />
+      {location.pathname !== '/gallery' && <Footer />}
     </>
   );
 }

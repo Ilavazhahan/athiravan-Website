@@ -1,5 +1,5 @@
 
-/* Main navbar */
+
 .navbar {
   position: sticky;
   top: 0;
@@ -73,7 +73,7 @@
   font-size: 14px;
   font-weight: 600;
   padding: 10px 0;
-  transition: color 0.2s ease;
+ transition: background 0.2s ease;
 }
 
 .nav-links a:not(.quote-button)::after {
