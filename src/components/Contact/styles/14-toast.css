@@ -1,0 +1,8 @@
+/* =====================================================
+   14-toast.css  (load order matters: keep numeric order)
+   ===================================================== */
+/* toast */
+.toast{position:fixed;left:50%;bottom:28px;z-index:220;transform:translate(-50%,calc(100% + 48px));visibility:hidden;display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;box-shadow:0 20px 40px -16px rgba(0,0,0,.6);transition:transform .6s cubic-bezier(.3,1.4,.5,1),visibility 0s .6s}
+.toast.show{transition:transform .6s cubic-bezier(.3,1.4,.5,1),visibility 0s}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast i{width:20px;height:20px;border-radius:50%;background:var(--led);display:flex;align-items:center;justify-content:center;color:#05371E}
