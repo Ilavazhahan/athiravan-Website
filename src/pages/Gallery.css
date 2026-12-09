@@ -94,6 +94,11 @@
   animation: heroTextDisappear linear both;
   animation-timeline: --hero-scroll;
   animation-range: exit 0% exit 70%;
+  pointer-events: none;
+}
+.tcap a,
+.tcap button {
+  pointer-events: auto;
 }
 
 .tcard {
@@ -414,11 +419,58 @@
   position: relative;
   min-width: 0;
   cursor: pointer;
-  background: transparent;
+  background: #fff;
   border-radius: 22px;
   overflow: hidden;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 18px -14px rgba(0, 0, 0, 0.65);
+}
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.product-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: 22px;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0deg 320deg,
+    #f26b1d 335deg 345deg,
+    transparent 360deg
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  opacity: 0;
+  pointer-events: none;
+}
+
+.product-card:hover::after {
+  opacity: 1;
+  animation: border-travel 2s linear infinite;
+}
+
+@keyframes border-travel {
+  to {
+    --border-angle: 360deg;
+  }
+}
 /* PRODUCT IMAGE */
 
 .product-image {
