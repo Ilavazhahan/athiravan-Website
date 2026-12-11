@@ -432,44 +432,62 @@
   transform: translateY(-5px);
   box-shadow: 0 22px 18px -14px rgba(0, 0, 0, 0.65);
 }
-@property --border-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
 .product-card::after {
   content: "";
   position: absolute;
-  inset: 0;
-  padding: 2px;
-  border-radius: 22px;
-  background: conic-gradient(
-    from var(--border-angle),
-    transparent 0deg 320deg,
-    #f26b1d 335deg 345deg,
-    transparent 360deg
-  );
-
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-
+  width: 180px;
+  height: 2px;
+  background: rgba(242, 107, 29, 0.8);
+  border-radius: 2px;
   opacity: 0;
   pointer-events: none;
+  transition: opacity 0.2s ease;
 }
 
-.product-card:hover::after {
+/* Top */
+/* Top — bright centre with fading ends */
+.product-card[data-edge="top"]::after {
+  top: 0;
+  left: var(--edge-position);
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #f26b1d 25%,
+    #f26b1d 75%,
+    transparent 100%
+  );
+  transform: translateX(-50%);
+}
+
+/* Right */
+.product-card[data-edge="right"]::after {
+  right: 0;
+  top: var(--edge-position);
+  width: 1px;
+  height: 180px;
+  transform: translateY(-50%);
+}
+
+/* Bottom */
+.product-card[data-edge="bottom"]::after {
+  bottom: 0;
+  left: var(--edge-position);
+  transform: translateX(-50%);
+    height: 3px;
+}
+
+/* Left */
+.product-card[data-edge="left"]::after {
+  left: 0;
+  top: var(--edge-position);
+  width: 1px;
+  height: 180px;
+  transform: translateY(-50%);
+}
+
+.product-card[data-edge]::after {
   opacity: 1;
-  animation: border-travel 2s linear infinite;
-}
-
-@keyframes border-travel {
-  to {
-    --border-angle: 360deg;
-  }
 }
 /* PRODUCT IMAGE */
 
