@@ -1,0 +1,2104 @@
+
+/* ========================================
+   INFINITE PHOTO TABLE — HERO SECTION
+======================================== */
+
+.table {
+  position: relative;
+  min-height: 760px;
+  background: #101114;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 5%;
+  view-timeline-name: --hero-scroll;
+  view-timeline-axis: block;
+}
+
+/* PHOTO WALL */
+
+.canvas {
+  position: absolute;
+  inset: -80px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: 150px;
+  grid-auto-flow: dense;
+  gap: 22px;
+  opacity: 0.85;
+  animation: photoWallMove 18s linear infinite;
+  will-change: transform;
+}
+
+/* IMAGE CARDS */
+
+.tile {
+  min-width: 0;
+  min-height: 0;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: #f4f4f2;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.tile:nth-child(4n + 1),
+.tile:nth-child(4n + 2),
+.tile:nth-child(4n + 3),
+.tile:nth-child(4n) {
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.tile:hover {
+  transform: scale(1.06);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  z-index: 3;
+}
+
+/* DARK OVERLAY */
+
+.tvig {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 17, 20, 0.15) 0%,
+    rgba(16, 17, 20, 0.55) 45%,
+    rgba(16, 17, 20, 0.9) 100%
+  );
+}
+
+/* CENTRE GLASS CARD */
+
+.tcap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: heroTextDisappear linear both;
+  animation-timeline: --hero-scroll;
+  animation-range: exit 0% exit 70%;
+  pointer-events: none;
+}
+.tcap a,
+.tcap button {
+  pointer-events: auto;
+}
+
+.tcard {
+  width: 100%;
+  max-width: 680px;
+  padding: 55px 45px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 28px;
+  background: rgba(25, 26, 30, 0.82);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #ff9b45;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.tcard h1 {
+  color: #fff;
+  font-size: clamp(48px, 7vw, 82px);
+  line-height: 1.02;
+  margin: 25px 0;
+  letter-spacing: -3px;
+}
+
+.tcard h1 span {
+  color: #ff963f;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.tcard > p {
+  max-width: 480px;
+  margin: 0 auto;
+  color: #d0d0d0;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* HERO BUTTONS */
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.hero-buttons a,
+.hero-buttons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 23px;
+  border: none;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.hero-buttons a:hover,
+.hero-buttons button:hover {
+  transform: translateY(-3px);
+}
+
+.hero-primary {
+  background: #ff941f;
+  color: #171717;
+}
+
+.hero-primary:hover {
+  background: #ffad4f;
+}
+
+.hero-secondary {
+  background: #fff;
+  color: #171717;
+}
+
+.hero-secondary:hover {
+  background: #e9e9e9;
+}
+
+/* PHOTO TABLE LABELS */
+
+.thud {
+  position: absolute;
+  z-index: 3;
+  bottom: 30px;
+  color: #aaa;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.thud span {
+  color: #ff963f;
+  margin-left: 8px;
+}
+
+.thud.left {
+  left: 5%;
+}
+
+.thud.right {
+  right: 5%;
+}
+
+.tscroll {
+  position: absolute;
+  z-index: 3;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ddd;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+.tscroll i {
+  display: inline-block;
+  width: 35px;
+  height: 1px;
+  background: #ff963f;
+}
+
+/* HERO ANIMATIONS */
+
+@keyframes photoWallMove {
+  0% {
+    transform: translate(70px, 25px) rotate(-7deg) scale(1.08);
+  }
+
+  100% {
+    transform: translate(-70px, -25px) rotate(-7deg) scale(1.08);
+  }
+}
+
+@keyframes heroTextDisappear {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+}
+
+/* ========================================
+   PRODUCT COLLECTION
+======================================== */
+
+.product-gallery {
+  background: #f7f7f8;
+  padding: 75px 5% 100px;
+  min-height: 700px;
+}
+
+/* COLLECTION HEADING */
+
+.collection-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 50px;
+  margin-bottom: 45px;
+}
+
+.collection-title {
+  flex: 1;
+}
+
+.section-label {
+  color: #777;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin: 0 0 24px;
+}
+
+.collection-title h2 {
+  color: #111;
+  font-size: clamp(45px, 6vw, 82px);
+  line-height: 1;
+  letter-spacing: -4px;
+  margin: 0;
+}
+
+.collection-title h2 span {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.collection-description {
+  flex: 0 1 470px;
+  color: #62666d;
+  font-size: 18px;
+  line-height: 1.8;
+  margin: 0 0 8px;
+}
+
+/* FILTER AND SEARCH TOOLBAR */
+
+.collection-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 13px 15px;
+  border: 1px solid #e8e8e9;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.72);
+  margin-bottom: 30px;
+}
+
+/* CATEGORY FILTERS */
+
+.category-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.category-filters button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 13px 17px;
+  border: none;
+  border-radius: 30px;
+  background: transparent;
+  color: #222;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.25s ease;
+}
+
+.category-filters button:hover {
+  background: #eeeeef;
+}
+
+.category-filters button.active {
+  background: #171719;
+  color: white;
+}
+
+.category-filters button small {
+  font-size: 10px;
+  opacity: 0.65;
+}
+
+/* SEARCH */
+
+.collection-search {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+.collection-search input {
+  width: 245px;
+  padding: 14px 19px;
+  border: 1px solid #e5e5e5;
+  border-radius: 30px;
+  background: white;
+  outline: none;
+  color: #222;
+  font-size: 14px;
+}
+
+.collection-search input:focus {
+  border-color: #f26b1d;
+}
+
+.collection-search span {
+  color: #74777c;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* PRODUCT GRID */
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+/* PRODUCT CARD */
+
+.product-card {
+  position: relative;
+  min-width: 0;
+  cursor: pointer;
+  background: #fff;
+  border-radius: 22px;
+  overflow: hidden;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 18px -14px rgba(0, 0, 0, 0.65);
+}
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.product-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: 22px;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0deg 320deg,
+    #f26b1d 335deg 345deg,
+    transparent 360deg
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  opacity: 0;
+  pointer-events: none;
+}
+
+.product-card:hover::after {
+  opacity: 1;
+  animation: border-travel 2s linear infinite;
+}
+
+@keyframes border-travel {
+  to {
+    --border-angle: 360deg;
+  }
+}
+/* PRODUCT IMAGE */
+
+.product-image {
+  position: relative;
+  height: 300px;
+  padding: 15px;
+  background: #fff;
+  border: 1px solid #eeeeef;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* PHOTO COUNT */
+
+.photo-count {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #242424;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* IMAGE PROGRESS INDICATOR */
+
+.image-progress {
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  bottom: 13px;
+  height: 3px;
+  border-radius: 10px;
+  background: #e6e6e6;
+  overflow: hidden;
+}
+
+.image-progress span {
+  display: block;
+  width: 15%;
+  height: 100%;
+  background: #f26b1d;
+  border-radius: 10px;
+}
+
+/* PRODUCT ARROW */
+
+.product-arrow {
+  position: absolute;
+  right: 16px;
+  bottom: 18px;
+  z-index: 3;
+  width: 43px;
+  height: 43px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #171717;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.product-arrow:hover {
+  background: #f26b1d;
+  color: white;
+}
+
+/* PRODUCT INFORMATION */
+
+.product-info {
+  padding: 19px 18px 22px;
+}
+
+.product-type {
+  color: #777;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  line-height: 1.6;
+  margin: 0 0 9px;
+}
+
+.product-info h3 {
+  color: #171717;
+  font-size: 20px;
+  line-height: 1.3;
+  margin: 0 0 12px;
+}
+
+.product-description {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* EMPTY SEARCH RESULT */
+
+.no-products {
+  padding: 45px 0;
+  color: #777;
+  text-align: center;
+  font-size: 15px;
+}
+
+/* ========================================
+   RESPONSIVE PRODUCT GRID
+======================================== */
+
+@media (max-width: 1200px) {
+  .collection-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .collection-search {
+    justify-content: space-between;
+  }
+
+  .collection-search input {
+    flex: 1;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .collection-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .collection-description {
+    flex: auto;
+    max-width: 550px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-image {
+    height: 270px;
+  }
+}
+
+@media (max-width: 700px) {
+  .table {
+    min-height: 680px;
+    padding: 35px 18px;
+  }
+
+  .canvas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 110px;
+    gap: 12px;
+    inset: -40px;
+  }
+
+  .tcard {
+    padding: 40px 22px;
+  }
+
+  .tcard h1 {
+    font-size: clamp(43px, 12vw, 65px);
+    letter-spacing: -2px;
+  }
+
+  .tcard > p {
+    font-size: 13px;
+  }
+
+  .thud {
+    bottom: 22px;
+    font-size: 8px;
+  }
+
+  .tscroll {
+    display: none;
+  }
+
+  .product-gallery {
+    padding: 55px 5% 75px;
+  }
+
+  .collection-title h2 {
+    font-size: clamp(42px, 10vw, 65px);
+    letter-spacing: -2px;
+  }
+
+  .collection-description {
+    font-size: 15px;
+  }
+
+  .collection-toolbar {
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  .category-filters {
+    gap: 5px;
+  }
+
+  .category-filters button {
+    padding: 11px 13px;
+    font-size: 12px;
+  }
+
+  .collection-search {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .collection-search input {
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  .collection-search span {
+    font-size: 9px;
+  }
+
+  .product-grid {
+    gap: 16px;
+  }
+
+  .product-image {
+    height: 230px;
+    padding: 10px;
+  }
+
+  .product-info {
+    padding: 15px 10px;
+  }
+
+  .product-info h3 {
+    font-size: 16px;
+  }
+
+  .product-description {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 550px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-image {
+    height: 300px;
+  }
+}
+
+@media (max-width: 420px) {
+  .table {
+    min-height: 620px;
+  }
+
+  .canvas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 95px;
+  }
+
+  .tcard {
+    padding: 35px 16px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-buttons a,
+  .hero-buttons button {
+    width: 100%;
+  }
+
+  .collection-title h2 {
+    font-size: 42px;
+  }
+
+  .category-filters button {
+    padding: 10px 11px;
+  }
+
+  .product-image {
+    height: 270px;
+  }
+}
+
+/* ========================================
+   DARK PRODUCT VIEWER
+======================================== */
+
+.viewer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.viewer-modal {
+  position: relative;
+  background: #171719;
+  color: white;
+  width: 100%;
+  max-width: 850px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 35px;
+}
+
+.viewer-modal h2 {
+  color: white;
+  margin: 0 0 25px;
+}
+
+.viewer-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #333336;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.viewer-main-image {
+  height: 350px;
+  background: #242427;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.viewer-main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.viewer-thumbnails {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  margin-top: 20px;
+  padding-bottom: 10px;
+}
+
+.viewer-thumbnails button {
+  flex: 0 0 85px;
+  height: 85px;
+  border: 2px solid #444448;
+  border-radius: 10px;
+  background: #242427;
+  cursor: pointer;
+}
+
+.viewer-thumbnails button.active {
+  border-color: #f26b1d;
+}
+
+.viewer-thumbnails img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.viewer-description {
+  color: #cccccc;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+/* MOBILE PRODUCT VIEWER */
+
+@media (max-width: 550px) {
+  .viewer-modal {
+    padding: 25px 18px;
+  }
+
+  .viewer-main-image {
+    height: 260px;
+  }
+
+  .viewer-thumbnails button {
+    flex-basis: 70px;
+    height: 70px;
+  }
+}
+
+/* =========================================
+   FULL-SCREEN DARK PRODUCT VIEWER
+========================================= */
+
+
+
+.product-viewer .viewer-close {
+  position: absolute;
+  top: 25px;
+  right: 35px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 10;
+  transition: 0.25s ease;
+}
+
+.product-viewer .viewer-close:hover {
+  background: #f26b1d;
+  border-color: #f26b1d;
+  transform: rotate(90deg);
+}
+
+.viewer-layout {
+  max-width: 1450px;
+  min-height: calc(100vh - 110px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 7%;
+}
+
+/* LEFT IMAGE AREA */
+
+.viewer-visual {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ========================================
+   COMPASS DIAL BASE
+======================================== */
+
+.viewer-dial {
+  position: relative;
+  isolation: isolate;
+  width: min(65vw, 650px, 75vh);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #24252a 55%,
+    #15161a 70%,
+    transparent 71%
+  );
+}
+
+.viewer-dial::before {
+  content: "";
+  position: absolute;
+  inset: 3%;
+  border: 2px solid rgba(242, 107, 29, 0.7);
+  border-radius: 50%;
+  box-shadow:
+    0 0 15px rgba(242, 107, 29, 0.35),
+    inset 0 0 18px rgba(242, 107, 29, 0.12);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.viewer-dial::after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* FINE OUTER COMPASS TICKS */
+
+.viewer-ticks {
+  position: absolute;
+  inset: -65px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(190, 190, 190, 0.75) 0deg 0.35deg,
+    transparent 0.35deg 3.6deg
+  );
+
+  -webkit-mask: radial-gradient(
+    circle,
+    transparent 0 96%,
+    #000 96.5% 100%
+  );
+
+  mask: radial-gradient(
+    circle,
+    transparent 0 96%,
+    #000 96.5% 100%
+  );
+}
+
+/* PRODUCT IMAGE CIRCLE */
+
+.viewer-circle {
+  position: relative;
+  z-index: 4;
+  width: 76%;
+  height: 76%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff 0%,
+    #f4f4f4 70%,
+    #d7d7d7 100%
+  );
+  box-shadow:
+    0 0 40px rgba(0, 0, 0, 0.35),
+    0 0 45px rgba(242, 107, 29, 0.35);
+  overflow: hidden;
+  animation: none !important;
+  transform: none !important;
+}
+
+.viewer-circle img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  transition: none !important;
+  transform: none !important;
+}
+
+.viewer-circle:hover img {
+  transform: none !important;
+}
+
+
+/* FOUR FIXED COMPASS DIRECTIONS */
+
+.compass-cardinals {
+  position: absolute;
+  inset: -65px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.cardinal {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cardinal i {
+  display: block;
+  position: absolute;
+  background: #f26b1d;
+  box-shadow: 0 0 8px rgba(242, 107, 29, 0.5);
+}
+
+.cardinal.top {
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-bottom: 35px;
+}
+
+.cardinal.top i {
+  width: 2px;
+  height: 28px;
+  top: 35px;
+}
+
+.cardinal.right {
+  right: -25px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding-left: 35px;
+}
+
+.cardinal.right i {
+  width: 28px;
+  height: 2px;
+  right: 35px;
+}
+
+.cardinal.bottom {
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-top: 35px;
+}
+
+.cardinal.bottom i {
+  width: 2px;
+  height: 28px;
+  bottom: 35px;
+}
+
+.cardinal.left {
+  left: -25px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding-right: 35px;
+}
+
+.cardinal.left i {
+  width: 28px;
+  height: 2px;
+  left: 35px;
+}
+
+/* SINGLE ROTATING ORANGE INDICATOR */
+
+.compass-indicator {
+  position: absolute;
+  inset: -65px;
+  border-radius: 50%;
+  z-index: 6;
+  pointer-events: none;
+  transform: rotate(0deg);
+}
+
+/* Orange radial line */
+
+.indicator-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 65px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    #f26b1d,
+    rgba(242, 107, 29, 0.35)
+  );
+  box-shadow: 0 0 9px rgba(242, 107, 29, 0.8);
+}
+
+/* Glowing orange dot */
+
+.indicator-dot {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 13px;
+  height: 13px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #f26b1d;
+  box-shadow: 0 0 12px rgba(242, 107, 29, 0.9);
+}
+
+/* Rotate once every time the user enters the dial */
+
+@keyframes compassOneTurn {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.viewer-dial:hover .compass-indicator {
+  animation: compassOneTurn 1.2s ease-in-out 1 forwards;
+}
+
+/* IMAGE NAVIGATION */
+
+.viewer-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 7;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.viewer-nav:hover {
+  background: #f26b1d;
+  border-color: #f26b1d;
+}
+
+.viewer-prev {
+  left: 0;
+}
+
+.viewer-next {
+  right: 0;
+}
+
+.viewer-hint {
+  margin-top: 25px;
+  color: #898a90;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+/* RIGHT PRODUCT INFORMATION */
+
+.viewer-details {
+  min-width: 0;
+  max-width: 560px;
+}
+
+.viewer-eyebrow {
+  color: #f28a42;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.viewer-details h2 {
+  color: white;
+  font-size: clamp(36px, 4.5vw, 65px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin: 0 0 22px;
+}
+
+.viewer-product-type {
+  color: #f28a42;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.viewer-details .viewer-description {
+  color: #b6b7bd;
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 480px;
+  margin-bottom: 45px;
+}
+
+/* IMAGE THUMBNAILS */
+
+.viewer-photo-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #aaa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.viewer-photo-heading strong {
+  color: #f28a42;
+}
+
+.product-viewer .viewer-thumbnails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-height: 180px;
+  overflow-y: auto;
+  padding: 3px;
+  margin: 0 0 35px;
+}
+
+.product-viewer .viewer-thumbnails button {
+  flex: 0 0 76px;
+  height: 76px;
+  padding: 5px;
+  border: 1px solid #414249;
+  border-radius: 12px;
+  background: #202126;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.product-viewer .viewer-thumbnails button:hover {
+  border-color: #f26b1d;
+  transform: translateY(-3px);
+}
+
+.product-viewer .viewer-thumbnails button.active {
+  border: 2px solid #f26b1d;
+  box-shadow: 0 0 15px rgba(242, 107, 29, 0.25);
+}
+
+.product-viewer .viewer-thumbnails img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ENQUIRY BUTTON */
+
+.viewer-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.viewer-enquire {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 16px 23px;
+  border-radius: 30px;
+  background: #f26b1d;
+  color: #111;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+.viewer-enquire:hover {
+  background: #ff984f;
+  transform: translateY(-3px);
+}
+
+/* VIEWER FOOTER */
+
+.viewer-product-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid #34353b;
+  margin-top: 45px;
+  padding-top: 20px;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* ========================================
+   RESPONSIVE PRODUCT VIEWER
+======================================== */
+
+@media (max-width: 900px) {
+  .product-viewer {
+    padding: 85px 5% 45px;
+  }
+
+  .viewer-layout {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .viewer-dial {
+    width: min(75vw, 520px);
+  }
+
+  .viewer-details {
+    max-width: 100%;
+  }
+
+  .viewer-details h2 {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 550px) {
+  .product-viewer {
+    padding: 75px 18px 35px;
+  }
+
+  .product-viewer .viewer-close {
+    top: 15px;
+    right: 18px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .viewer-dial {
+    width: 88vw;
+  }
+
+  .viewer-nav {
+    width: 36px;
+    height: 36px;
+    font-size: 24px;
+  }
+
+  .viewer-details h2 {
+    font-size: 35px;
+  }
+
+  .viewer-details .viewer-description {
+    font-size: 13px;
+  }
+
+  .product-viewer .viewer-thumbnails button {
+    flex-basis: 65px;
+    height: 65px;
+  }
+
+.viewer-enquire {
+  width: 100%;
+}
+
+.compass-cardinals,
+.compass-indicator {
+  inset: -45px;
+}
+
+  .indicator-line {
+    height: 45px;
+  }
+
+  .cardinal.top i,
+  .cardinal.bottom i {
+    height: 20px;
+  }
+
+  .cardinal.right i,
+  .cardinal.left i {
+    width: 20px;
+  }
+}
+
+/* ========================================
+   RESTORE ORIGINAL COMPASS APPEARANCE
+======================================== */
+
+/* Detailed outer compass markings */
+
+/* ========================================
+   RESTORED DETAILED COMPASS TICK MARKS
+======================================== */
+
+.viewer-ticks {
+  position: absolute;
+  inset: -65px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(190, 190, 190, 0.85) 0deg 0.4deg,
+      transparent 0.4deg 3deg
+    ),
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(242, 107, 29, 0.8) 0deg 0.7deg,
+      transparent 0.7deg 30deg
+    );
+
+  -webkit-mask: radial-gradient(
+    circle,
+    transparent 0 89%,
+    #000 89.5% 100%
+  );
+
+  mask: radial-gradient(
+    circle,
+    transparent 0 89%,
+    #000 89.5% 100%
+  );
+}
+
+/* ========================================
+   FIXED COMPASS DIRECTIONS
+======================================== */
+
+.compass-cardinals {
+  position: absolute;
+  inset: -65px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.cardinal {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #bdbdc1;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cardinal i {
+  position: absolute;
+  display: block;
+  background: #f26b1d;
+  box-shadow: 0 0 9px rgba(242, 107, 29, 0.7);
+}
+
+.cardinal.top {
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-bottom: 35px;
+}
+
+.cardinal.top i {
+  width: 2px;
+  height: 28px;
+  top: 35px;
+}
+
+.cardinal.right {
+  right: -25px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding-left: 35px;
+}
+
+.cardinal.right i {
+  width: 28px;
+  height: 2px;
+  right: 35px;
+}
+
+.cardinal.bottom {
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-top: 35px;
+}
+
+.cardinal.bottom i {
+  width: 2px;
+  height: 28px;
+  bottom: 35px;
+}
+
+.cardinal.left {
+  left: -25px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding-right: 35px;
+}
+
+.cardinal.left i {
+  width: 28px;
+  height: 2px;
+  left: 35px;
+}
+
+/* Keep the indicator as the only rotating element */
+.compass-indicator {
+  position: absolute;
+  inset: -65px;
+  z-index: 6;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: rotate(0deg);
+}
+
+.viewer-dial:hover .compass-indicator {
+  animation: compassOneTurn 1.2s ease-in-out 1 forwards;
+}
+
+@keyframes compassOneTurn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* Restore the four compass numbers */
+.viewer-ticks span {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  margin-left: -16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  font-size: 13px;
+  font-weight: 600;
+  transform-origin: 50% 325px;
+}
+
+.viewer-ticks span.active {
+  color: #ff8a35;
+  text-shadow: 0 0 12px #f26b1d;
+}
+
+/* Four prominent orange compass markers */
+.compass-cardinals {
+  position: absolute;
+  inset: -65px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.cardinal {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cardinal i {
+  position: absolute;
+  display: block;
+  background: #f26b1d;
+  box-shadow: 0 0 10px rgba(242, 107, 29, 0.7);
+}
+
+.cardinal.top {
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-bottom: 35px;
+}
+
+.cardinal.top i {
+  width: 2px;
+  height: 28px;
+  top: 35px;
+}
+
+.cardinal.right {
+  right: -25px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding-left: 35px;
+}
+
+.cardinal.right i {
+  width: 28px;
+  height: 2px;
+  right: 35px;
+}
+
+.cardinal.bottom {
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-top: 35px;
+}
+
+.cardinal.bottom i {
+  width: 2px;
+  height: 28px;
+  bottom: 35px;
+}
+
+.cardinal.left {
+  left: -25px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding-right: 35px;
+}
+
+.cardinal.left i {
+  width: 28px;
+  height: 2px;
+  left: 35px;
+}
+
+/* Keep the compass indicator animation */
+.compass-indicator {
+  z-index: 6;
+  transform: rotate(0deg);
+}
+
+.viewer-dial:hover .compass-indicator {
+  animation: compassOneTurn 1.2s ease-in-out 1 forwards;
+}
+
+/* Keep the product image stationary */
+.viewer-circle,
+.viewer-circle img {
+  animation: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+@media (max-width: 550px) {
+  .viewer-ticks span {
+    transform-origin: 50% 44vw;
+  }
+}
+
+/* ========================================
+   VISIBLE COMPASS TICK MARKINGS
+======================================== */
+
+
+/* ========================================
+   COMPASS — VIDEO MATCH
+======================================== */
+
+/* Fine fixed radial markings */
+.product-viewer .viewer-dial .viewer-ticks {
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(220, 220, 220, 0.85) 0deg 0.35deg,
+    transparent 0.35deg 3deg
+  );
+
+  -webkit-mask: radial-gradient(
+    circle,
+    transparent 0 95%,
+    #000 95.5% 99%,
+    transparent 99.5%
+  );
+
+  mask: radial-gradient(
+    circle,
+    transparent 0 95%,
+    #000 95.5% 99%,
+    transparent 99.5%
+  );
+}
+
+/* Fixed orange direction markers stay untouched */
+.product-viewer .compass-cardinals {
+  pointer-events: none;
+}
+
+/* Rotating indicator */
+.product-viewer .viewer-dial .compass-indicator {
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  z-index: 6;
+  pointer-events: none;
+  transform: rotate(0deg);
+}
+
+/* Orange radial line */
+.product-viewer .indicator-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 25px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    #ff8a32,
+    rgba(255, 138, 50, 0.2)
+  );
+  box-shadow: 0 0 8px rgba(255, 120, 35, 0.8);
+}
+
+/* Glowing moving dot */
+.product-viewer .indicator-dot {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #ff8128;
+  box-shadow:
+    0 0 7px #ff8128,
+    0 0 18px rgba(255, 115, 30, 0.9),
+    0 0 30px rgba(255, 115, 30, 0.5);
+}
+
+/* One complete clockwise rotation */
+@keyframes compassVideoRotation {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.product-viewer .viewer-dial:hover .compass-indicator {
+  animation: compassVideoRotation 2s linear 1 forwards;
+}
+
+/* Soft orange glow around the product circle */
+.product-viewer .viewer-circle {
+  box-shadow:
+    0 0 25px rgba(255, 115, 35, 0.25),
+    0 0 50px rgba(255, 115, 35, 0.18),
+    0 0 75px rgba(255, 115, 35, 0.1);
+}
+/* ========================================
+   FINAL COMPASS DETAIL FIX
+======================================== */
+
+/* Visible fine radial ticks */
+.product-viewer .viewer-dial .viewer-ticks {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50%;
+  z-index: 3;
+  pointer-events: none;
+
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(210, 210, 210, 0.95) 0deg 0.45deg,
+    transparent 0.45deg 3deg
+  ) !important;
+
+  -webkit-mask: radial-gradient(
+    circle,
+    transparent 0 90%,
+    #000 91% 97%,
+    transparent 98%
+  ) !important;
+
+  mask: radial-gradient(
+    circle,
+    transparent 0 90%,
+    #000 91% 97%,
+    transparent 98%
+  ) !important;
+}
+
+/* Slightly longer marks at regular intervals */
+
+
+/* Keep the four direction markers fixed */
+.product-viewer .compass-cardinals {
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Rotating indicator */
+.product-viewer .viewer-dial .compass-indicator {
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  z-index: 6;
+  pointer-events: none;
+  transform: rotate(0deg);
+  animation: none;
+}
+
+.product-viewer .indicator-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 30px;
+  transform: translateX(-50%);
+  background: #f26b1d;
+  box-shadow: 0 0 9px #f26b1d;
+}
+
+.product-viewer .indicator-dot {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #ff8128;
+  box-shadow: 0 0 8px #ff8128, 0 0 20px #ff8128;
+}
+
+/* Exactly one complete rotation */
+@keyframes compassOneCompleteTurn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.product-viewer .viewer-dial:hover .compass-indicator {
+  animation: compassOneCompleteTurn 2s linear 1 forwards;
+}
+/* =========================================
+   SIX-POINT COMPASS — DESIGN REFERENCE
+========================================= */
+
+.product-viewer .viewer-dial {
+  overflow: visible !important;
+  isolation: isolate;
+}
+
+/* Fine grey radial markings */
+.product-viewer .viewer-ticks {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  z-index: 3;
+  pointer-events: none;
+
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(205, 205, 205, 0.8) 0deg 0.45deg,
+    transparent 0.45deg 3deg
+  ) !important;
+
+  -webkit-mask: radial-gradient(
+    circle,
+    transparent 0 78%,
+    #000 79% 88%,
+    transparent 89%
+  );
+
+  mask: radial-gradient(
+    circle,
+    transparent 0 78%,
+    #000 79% 88%,
+    transparent 89%
+  );
+}
+
+/* Six fixed direction markers */
+.product-viewer .compass-cardinals {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.product-viewer .cardinal {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #dedede;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Orange marker lines */
+.product-viewer .cardinal i {
+  display: block;
+  width: 30px;
+  height: 2px;
+  background: #f26b1d;
+  box-shadow: 0 0 8px rgba(242, 107, 29, 0.45);
+}
+
+/* Top */
+.product-viewer .cardinal.top {
+  top: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  flex-direction: column-reverse;
+}
+
+/* Upper right */
+.product-viewer .cardinal.upper-right {
+  top: 20%;
+  right: -10%;
+  transform: translate(50%, -50%);
+  flex-direction: row-reverse;
+}
+
+/* Lower right */
+.product-viewer .cardinal.lower-right {
+  bottom: 20%;
+  right: -10%;
+  transform: translate(50%, 50%);
+  flex-direction: row-reverse;
+}
+
+/* Bottom */
+.product-viewer .cardinal.bottom {
+  bottom: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  flex-direction: column;
+}
+
+/* Lower left */
+.product-viewer .cardinal.lower-left {
+  bottom: 20%;
+  left: -10%;
+  transform: translate(-50%, 50%);
+}
+
+/* Upper left */
+.product-viewer .cardinal.upper-left {
+  top: 20%;
+  left: -10%;
+  transform: translate(-50%, -50%);
+}
+
+/* Orange radial glow */
+.product-viewer .viewer-circle {
+  box-shadow:
+    0 0 30px rgba(242, 107, 29, 0.2),
+    0 0 65px rgba(242, 107, 29, 0.16);
+}
+/* ========================================
+   PRODUCT VIEWER — FULL-SCREEN FIX
+======================================== */
+
+.product-viewer {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow-y: auto;
+  box-sizing: border-box;
+
+  padding: 80px 5% 45px;
+
+  background: #101114;
+}
+/* ========================================
+   COMPASS — VISIBLE RADIAL TICK MARKS
+======================================== */
+
+.product-viewer .viewer-dial .viewer-ticks {
+  position: absolute !important;
+  inset: -28px !important;
+  width: auto !important;
+  height: auto !important;
+  border-radius: 50%;
+  z-index: 4;
+  pointer-events: none;
+
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(205, 205, 205, 0.95) 0deg 0.35deg,
+      transparent 0.35deg 3deg
+    ),
+    repeating-conic-gradient(
+      from 0deg,
+      #f26b1d 0deg 0.7deg,
+      transparent 0.7deg 30deg
+    ) !important;
+
+  -webkit-mask: radial-gradient(
+    circle,
+    transparent 0 91%,
+    #000 92% 100%
+  ) !important;
+
+  mask: radial-gradient(
+    circle,
+    transparent 0 91%,
+    #000 92% 100%
+  ) !important;
+}
+.tile {
+  cursor: pointer;
+}
+
+.tile img {
+  cursor: pointer;
+}
