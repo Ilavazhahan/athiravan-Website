@@ -1,4 +1,3 @@
-
 import "./GalleryFooter.css";
 import { Link } from "react-router-dom";
 
@@ -18,24 +17,47 @@ const footerImages = [
 ];
 
 function GalleryFooter() {
+  const galleryRows = [footerImages.slice(0, 6), footerImages.slice(6)];
+
   return (
     <footer className="gallery-footer">
       <div className="gallery-footer-cta">
-
+        {/* Animated two-row product photos */}
         <div className="gallery-footer-visuals">
-          {footerImages.map((image, index) => (
+          {galleryRows.map((images, rowIndex) => (
             <div
-              className={`gallery-footer-image gallery-footer-image-${index + 1}`}
-              key={image}
+              className={`gallery-footer-row ${
+                rowIndex === 0
+                  ? "gallery-footer-row-first"
+                  : "gallery-footer-row-second"
+              }`}
+              key={rowIndex}
             >
-              <img
-                src={`/gallery-images/${image}`}
-                alt="Athiravan weighing scale"
-              />
+              <div className="gallery-footer-row-track">
+                {[0, 1].map((group) => (
+                  <div
+                    className="gallery-footer-row-group"
+                    key={`${rowIndex}-${group}`}
+                  >
+                    {images.map((image) => (
+                      <div
+                        className="gallery-footer-image"
+                        key={`${group}-${image}`}
+                      >
+                        <img
+                          src={`/gallery-images/${image}`}
+                          alt="Athiravan weighing scale"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
           ))}
         </div>
 
+        {/* Footer text */}
         <div className="gallery-footer-content">
           <p className="gallery-footer-eyebrow">SEEN THE ONE?</p>
 
@@ -46,9 +68,8 @@ function GalleryFooter() {
           </h2>
 
           <p className="gallery-footer-description">
-            Found the right weighing solution?
-            Let's make it yours. Get in touch with our team
-            and we'll help you find the perfect fit.
+            Found the right weighing solution? Let's make it yours. Get in touch
+            with our team and we'll help you find the perfect fit.
           </p>
 
           <div className="gallery-footer-actions">
@@ -61,11 +82,13 @@ function GalleryFooter() {
             </Link>
           </div>
         </div>
-
       </div>
 
+      {/* Bottom footer */}
       <div className="gallery-footer-bottom">
-        <p>© {new Date().getFullYear()} Athiravan Scale. All rights reserved.</p>
+        <p>
+          © {new Date().getFullYear()} Athiravan Scale. All rights reserved.
+        </p>
 
         <div>
           <Link to="/">Home</Link>

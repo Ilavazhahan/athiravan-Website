@@ -290,10 +290,37 @@ function Gallery() {
                   setHoveredImageIndex(0);
                   setHoveredProductId(product.id);
                 }}
-                onMouseLeave={() => {
-                  setHoveredProductId(null);
-                  setHoveredImageIndex(0);
-                }}
+               onMouseMove={(event) => {
+  const rect = event.currentTarget.getBoundingClientRect();
+
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  const distances = {
+    top: y,
+    right: rect.width - x,
+    bottom: rect.height - y,
+    left: x,
+  };
+
+  const nearestEdge = Object.entries(distances).sort(
+    (a, b) => a[1] - b[1]
+  )[0][0];
+
+  const card = event.currentTarget;
+  card.dataset.edge = nearestEdge;
+
+  if (nearestEdge === "top" || nearestEdge === "bottom") {
+    card.style.setProperty("--edge-position", `${x}px`);
+  } else {
+    card.style.setProperty("--edge-position", `${y}px`);
+  }
+}}
+                onMouseLeave={(event) => {
+  setHoveredProductId(null);
+  setHoveredImageIndex(0);
+  delete event.currentTarget.dataset.edge;
+}}
                 onClick={() => openProduct(product)}
               >
                 <div className="product-image">
