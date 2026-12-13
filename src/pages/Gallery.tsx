@@ -104,9 +104,20 @@ function Gallery() {
   };
 
   // Compass indicator follows the selected image
-  const needleAngle = selectedProduct
-    ? (selectedImageIndex / selectedProduct.images.length) * 360
-    : 0;
+const needleAngle = selectedProduct
+  ? (selectedImageIndex / selectedProduct.images.length) * 360
+  : 0;
+  const productIndex = selectedProduct
+  ? galleryProducts.findIndex((p) => p.id === selectedProduct.id)
+  : -1;
+const prevProduct =
+  galleryProducts[(productIndex - 1 + galleryProducts.length) % galleryProducts.length];
+const nextProduct = galleryProducts[(productIndex + 1) % galleryProducts.length];
+
+const goToProduct = (product: (typeof galleryProducts)[number]) => {
+  setSelectedProduct(product);
+  setSelectedImageIndex(0);
+};
 
   return (
     <main>
@@ -369,135 +380,145 @@ function Gallery() {
           FULL-SCREEN PRODUCT VIEWER
       ============================== */}
       
-      {selectedProduct && (
-        <div className="product-viewer">
-          <button
-            className="viewer-close"
-            onClick={closeViewer}
-            aria-label="Close product viewer"
+     {selectedProduct && (
+  <div className="product-viewer">
+    <button
+      className="viewer-close"
+      onClick={closeViewer}
+      aria-label="Close product viewer"
+    >
+      ×
+    </button>
+
+    <div className="viewer-layout">
+      {/* LEFT: COMPASS AND PRODUCT IMAGE */}
+      <div className="viewer-visual">
+        <button
+          className="viewer-nav viewer-prev"
+          onClick={showPreviousImage}
+          aria-label="Previous image"
+        >
+          ‹
+        </button>
+
+        <div className="viewer-dial">
+          {/* COMPASS MARKINGS */}
+          <div className="viewer-ticks" />
+          <div className="viewer-ticks-long" />
+          <div className="viewer-marks" />
+
+          {/* SIX COMPASS NUMBERS */}
+          <div className="compass-cardinals">
+            {[1, 2, 3, 4, 5, 6].map((n) => (
+              <span
+                key={n}
+                className={`cardinal ${
+                  selectedImageIndex === n - 1 ? "active" : ""
+                }`}
+                style={
+                  { "--a": `${(n - 1) * 60}deg` } as React.CSSProperties
+                }
+              >
+                <b>{n}</b>
+              </span>
+            ))}
+          </div>
+
+          {/* ROTATING ORANGE NEEDLE */}
+          <div
+            className="compass-indicator"
+            style={{
+              transform: `rotate(${needleAngle}deg)`,
+            }}
           >
-            ×
-          </button>
+            <span className="indicator-line" />
+            <span className="indicator-dot" />
+          </div>
 
-          <div className="viewer-layout">
-
-            {/* LEFT: COMPASS AND PRODUCT IMAGE */}
-            <div className="viewer-visual">
-              <button
-                className="viewer-nav viewer-prev"
-                onClick={showPreviousImage}
-                aria-label="Previous image"
-              >
-                ‹
-              </button>
-
-              <div className="viewer-dial">
-
-                {/* FINE OUTER COMPASS MARKINGS */}
-                <div className="viewer-ticks" />
-
-                {/* FOUR FIXED COMPASS DIRECTIONS */}
-               <div className="compass-cardinals">
-  <span className="cardinal top">1</span>
-  <span className="cardinal right">2</span>
-  <span className="cardinal bottom">3</span>
-  <span className="cardinal left">4</span>
-</div>
-
-                {/* ROTATING ORANGE COMPASS INDICATOR */}
-                <div
-                  className="compass-indicator"
-                  style={{
-                    transform: `rotate(${needleAngle}deg)`,
-                  }}
-                >
-                  <span className="indicator-line" />
-                  <span className="indicator-dot" />
-                </div>
-
-                {/* STATIONARY PRODUCT IMAGE */}
-                <div className="viewer-circle">
-                  <img
-                    src={`/gallery-images/${selectedProduct.images[selectedImageIndex]}`}
-                    alt={selectedProduct.name}
-                  />
-                </div>
-
-              </div>
-
-              <button
-                className="viewer-nav viewer-next"
-                onClick={showNextImage}
-                aria-label="Next image"
-              >
-                ›
-              </button>
-
-              <p className="viewer-hint">
-                ↔ SELECT A THUMBNAIL TO CHANGE VIEW
-              </p>
-            </div>
-
-            {/* RIGHT: PRODUCT INFORMATION */}
-            <div className="viewer-details">
-              <p className="viewer-eyebrow">
-                {selectedProduct.category.toUpperCase()} ·{" "}
-                {selectedProduct.images.length} PHOTOS
-              </p>
-
-              <h2>{selectedProduct.name}</h2>
-
-              <p className="viewer-product-type">
-                {selectedProduct.type}
-              </p>
-
-              <p className="viewer-description">
-                {selectedProduct.description}
-              </p>
-
-              <div className="viewer-photo-heading">
-                <span>VIEW</span>
-
-                <strong>
-                  {selectedImageIndex + 1} / {selectedProduct.images.length}
-                </strong>
-              </div>
-
-              {/* PRODUCT THUMBNAILS */}
-              <div className="viewer-thumbnails">
-                {selectedProduct.images.map((image, index) => (
-                  <button
-                    key={image}
-                    className={
-                      selectedImageIndex === index ? "active" : ""
-                    }
-                    onClick={() => setSelectedImageIndex(index)}
-                    aria-label={`View image ${index + 1}`}
-                  >
-                    <img
-                      src={`/gallery-images/${image}`}
-                      alt={`${selectedProduct.name} view ${index + 1}`}
-                    />
-                  </button>
-                ))}
-              </div>
-
-              {/* ENQUIRY BUTTON */}
-              <div className="viewer-actions">
-                <a href="/contact" className="viewer-enquire">
-                  Enquire about this scale ↗
-                </a>
-              </div>
-
-              <div className="viewer-product-navigation">
-                <span>ATHIRAVAN SCALE</span>
-                <span>{selectedProduct.name}</span>
-              </div>
-
-            </div>
+          {/* PRODUCT IMAGE */}
+          <div className="viewer-circle">
+            <img
+              src={`/gallery-images/${selectedProduct.images[selectedImageIndex]}`}
+              alt={selectedProduct.name}
+            />
           </div>
         </div>
-           )}
+
+        <button
+          className="viewer-nav viewer-next"
+          onClick={showNextImage}
+          aria-label="Next image"
+        >
+          ›
+        </button>
+
+        <p className="viewer-hint">
+          ↔ SELECT A THUMBNAIL TO CHANGE VIEW
+        </p>
+      </div>
+
+      {/* RIGHT: PRODUCT INFORMATION */}
+      <div className="viewer-details">
+        <p className="viewer-eyebrow">
+          {selectedProduct.category.toUpperCase()} ·{" "}
+          {selectedProduct.images.length} PHOTOS
+        </p>
+
+        <h2>{selectedProduct.name}</h2>
+
+        <p className="viewer-product-type">
+          {selectedProduct.type}
+        </p>
+
+        <p className="viewer-description">
+          {selectedProduct.description}
+        </p>
+
+        <div className="viewer-photo-heading">
+          <span>VIEW</span>
+          <strong>
+            {selectedImageIndex + 1} / {selectedProduct.images.length}
+          </strong>
+        </div>
+
+        {/* PRODUCT THUMBNAILS */}
+        <div className="viewer-thumbnails">
+          {selectedProduct.images.map((image, index) => (
+            <button
+              key={image}
+              className={selectedImageIndex === index ? "active" : ""}
+              onClick={() => setSelectedImageIndex(index)}
+              aria-label={`View image ${index + 1}`}
+            >
+              <img
+                src={`/gallery-images/${image}`}
+                alt={`${selectedProduct.name} view ${index + 1}`}
+              />
+            </button>
+          ))}
+        </div>
+
+        {/* ENQUIRY BUTTON */}
+        <div className="viewer-actions">
+          <a href="/contact" className="viewer-enquire">
+            Enquire about this scale ↗
+          </a>
+        </div>
+
+        {/* PRODUCT NAVIGATION */}
+        <div className="viewer-product-navigation">
+          <button onClick={() => goToProduct(prevProduct)}>
+            ‹ {prevProduct.name}
+          </button>
+
+          <button onClick={() => goToProduct(nextProduct)}>
+            {nextProduct.name} ›
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
       <GalleryFooter />
     </main>
   );
