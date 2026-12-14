@@ -1,0 +1,17 @@
+/* app index */
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(48px,6vw,80px)}
+.appc{position:relative;display:flex;flex-direction:column;gap:18px;padding:22px;border-radius:28px;text-decoration:none;color:#fff;overflow:hidden;isolation:isolate;min-height:340px;border:1px solid rgba(255,255,255,.08);transition:transform .7s var(--ease),border-color .4s}
+.appc::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bg)}
+.appc::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.14),transparent 60%);opacity:0;transition:opacity .4s}
+@media (hover:hover){.appc:hover{transform:translateY(-8px);border-color:rgba(255,255,255,.25)}.appc:hover::after{opacity:1}}
+.appc .tagp{align-self:flex-start;font:700 10.5px 'JetBrains Mono',monospace;letter-spacing:.14em;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.12)}
+.appc .tagp.gold{background:var(--gold);color:var(--ag-ink)}
+.appc h3{margin:0;font-size:clamp(28px,2.8vw,40px)}
+.appc p{margin:0;color:rgba(255,255,255,.72);font-size:15px;line-height:1.55}
+.appc .go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:15px}
+.appc .go b{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;transition:transform .6s var(--ease)}
+.appc:hover .go b{transform:rotate(-45deg)}
+.mini{position:absolute;right:-30px;top:30px;width:150px;height:300px;border-radius:30px;background:#0A0C0F;padding:6px;transform:rotate(10deg);opacity:.9;z-index:-1;transition:transform .8s var(--ease);box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
+.appc:hover .mini{transform:rotate(4deg) translateY(-10px)}
+.mini i{display:block;width:100%;height:100%;border-radius:24px;background:var(--scr)}
+

@@ -1,0 +1,18 @@
+/* intro / progress / cursor */
+@property --p{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes pct{to{--p:100}}
+@keyframes curtain{0%,60%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0 round 0 0 48px 48px)}}
+@keyframes introTxt{from{opacity:0;letter-spacing:.5em}to{opacity:1;letter-spacing:.24em}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.intro{position:fixed;inset:0;z-index:250;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;pointer-events:none;animation:curtain 1.2s var(--io) both}
+.intro .t{font:600 clamp(14px,1.3vw,18px) 'Inter Tight',sans-serif;text-transform:uppercase;animation:introTxt .7s var(--ease) both}
+.intro .l{width:180px;height:1px;background:var(--accent);transform-origin:left;animation:grow .8s var(--io) .05s both}
+.intro .pct{position:absolute;right:clamp(20px,4vw,48px);bottom:clamp(18px,4vw,40px);font-size:clamp(48px,8vw,120px);font-weight:700;color:#1E232B;counter-reset:p var(--p);animation:pct .75s var(--io) both}
+.intro .pct::after{content:counter(p)}
+.progress{position:fixed;left:0;right:0;top:0;height:2px;z-index:120;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.cursor{position:fixed;left:0;top:0;z-index:200;width:88px;height:88px;margin:-44px 0 0 -44px;display:none;align-items:center;justify-content:center;pointer-events:none;will-change:transform}
+.cursor::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);transform:scale(0);transition:transform .45s var(--ease)}
+.cursor::after{content:attr(data-label);position:relative;color:var(--ink);font:600 13px 'Inter Tight',sans-serif;transform:scale(0);transition:transform .45s var(--ease)}
+.cursor.big::before,.cursor.big::after{transform:scale(1)}
+@media (pointer:fine){.js .cursor{display:flex}}
+
